@@ -1,4 +1,6 @@
-from Crypto.Cipher import AES
+from Crypto.Cipher import AES, PKCS1_OAEP
+from Crypto.PublicKey import RSA
+from Crypto.Hash import SHA256
 from Crypto.Random import get_random_bytes
 
 #Creating message to be encrypted
@@ -18,8 +20,18 @@ data = contents.encode('utf-8')
 key = get_random_bytes(16)
 nonce = get_random_bytes(12)
 
+#Load receiver's public key
+with open("rsa_keys/bob_public.pem", "rb") as file:
+    bob_public_key = RSA.import_key(file.read())
+
+#Encrypt the AES key using receiver's public RSA key
+rsa_cipher = PKCS1_OAEP.new(bob_public_key, hashAlgo=SHA256)
+encrypted_key = rsa_cipher.encrypt(key)
+
 #Create a new AES cipher object in GCM mode
 cipher = AES.new(key, AES.MODE_GCM, nonce=nonce)
+
+cipher.update(encrypted_key)
 
 #Encrypt the data and get the ciphertext and tag
 ciphertext, tag = cipher.encrypt_and_digest(data)
@@ -27,10 +39,6 @@ ciphertext, tag = cipher.encrypt_and_digest(data)
 #Debugging
 #print("Ciphertext: ", ciphertext)
 
-#Creating text file with encrypted message
-with open("EncryptedMessage.txt", "wb") as file:
-    file.write(nonce + ciphertext + tag)
-
-#Creating file with the key for decryption
-with open("AES_Key.txt", "wb") as file:
-    file.write(key)
+#Write everything to one file
+with open("Transmitted_Data.txt", "wb") as file:
+    file.write(encrypted_key + nonce + ciphertext + tag)

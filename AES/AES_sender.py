@@ -3,11 +3,7 @@ from Crypto.PublicKey import RSA
 from Crypto.Hash import SHA256
 from Crypto.Random import get_random_bytes
 
-#Creating message to be encrypted
-with open("TheRiddle.txt", "w") as file:
-    file.write("Window Shopping")
-
-#Encrypting the message
+#Reading the message to be encrypted
 with open("TheRiddle.txt", "r") as file:
     contents = file.read()
 

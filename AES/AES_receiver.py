@@ -2,9 +2,8 @@ import sys
 from Crypto.Cipher import AES, PKCS1_OAEP
 from Crypto.PublicKey import RSA
 from Crypto.Hash import SHA256
-from Crypto.Random import get_random_bytes
 
-#Reading from EncryptedMessage.txt file
+#Reading from Transmitted_Data.txt file
 with open("Transmitted_Data.txt", "rb") as file:
     contents = file.read()
 

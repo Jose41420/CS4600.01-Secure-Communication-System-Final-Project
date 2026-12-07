@@ -3,3 +3,4 @@ rsa_keys/
 __pycache__/
 AES_testing.py
 AES_Key.txt
+Transmitted_Data.txt

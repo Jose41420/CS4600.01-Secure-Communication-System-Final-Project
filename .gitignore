@@ -1,3 +1,5 @@
 rsa_keys/
 *.pem
 __pycache__/
+AES_testing.py
+AES_Key.txt

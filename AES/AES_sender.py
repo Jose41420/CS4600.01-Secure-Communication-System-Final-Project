@@ -3,7 +3,14 @@ from Crypto.PublicKey import RSA
 from Crypto.Hash import SHA256
 from Crypto.Random import get_random_bytes
 
-#Reading the message to be encrypted
+#Prompt User for input
+user_input = input("Enter a message to be encrypted: ")
+
+#Creating message to be encrypted
+with open("TheRiddle.txt", "w") as file:
+    file.write(user_input)
+
+#Encrypting the message
 with open("TheRiddle.txt", "r") as file:
     contents = file.read()
 
@@ -32,8 +39,11 @@ cipher.update(encrypted_key)
 #Encrypt the data and get the ciphertext and tag
 ciphertext, tag = cipher.encrypt_and_digest(data)
 
-#Debugging
-#print("Ciphertext: ", ciphertext)
+#Print statement to verify that the encryption is working correctly
+print("Ciphertext: ", ciphertext)
+print("Tag: ", tag)
+print("Nonce: ", nonce)
+print("Encrypted Key: ", encrypted_key)
 
 #Write everything to one file
 with open("Transmitted_Data.txt", "wb") as file:

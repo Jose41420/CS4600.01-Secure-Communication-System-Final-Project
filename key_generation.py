@@ -16,7 +16,7 @@ def generate_rsa_keys(name):
     # Check if one of the key files are missing
     if os.path.exists(private_path) or os.path.exists(public_path):
         print(f"Incomplete key pair for {name}. Check the rsa_keys folder.")
-        return
+        print(f"Generating new key pair for {name}...")
 
     # Generate a 2048-bit RSA key pair
     rsa_key = RSA.generate(2048)
